@@ -12,12 +12,10 @@
       --dd-purple: #632CA6;
       --dd-purple-bright: #7C3AED;
       --dd-purple-light: #A78BFA;
-      --dd-purple-soft: rgba(99, 44, 166, 0.22);
-      --dd-purple-glow: rgba(124, 58, 237, 0.38);
+      --dd-purple-glow: rgba(124, 58, 237, 0.42);
       --bg-base: #090610;
       --bg-surface: #120D1E;
       --bg-card: #171126;
-      --bg-card-hover: #1E1633;
       --border: #2B2045;
       --border-strong: #4C3580;
       --text-primary: #F8F7FC;
@@ -42,7 +40,17 @@
       overflow-x: hidden;
     }
 
-    /* Subtle telemetry grid background */
+    /* Interactive Particles Canvas (React Bits Particles style) */
+    #bgParticles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Subtle telemetry grid + Aurora glow */
     body::before {
       content: "";
       position: fixed;
@@ -61,9 +69,9 @@
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(ellipse 70% 45% at 50% -10%, rgba(99, 44, 166, 0.36), transparent),
+        radial-gradient(ellipse 70% 45% at 50% -10%, rgba(99, 44, 166, 0.38), transparent),
         radial-gradient(ellipse 40% 35% at 92% 12%, rgba(34, 211, 238, 0.12), transparent),
-        radial-gradient(ellipse 40% 35% at 8% 35%, rgba(124, 58, 237, 0.14), transparent);
+        radial-gradient(ellipse 40% 35% at 8% 35%, rgba(124, 58, 237, 0.15), transparent);
       pointer-events: none;
       z-index: 0;
     }
@@ -76,7 +84,7 @@
       top: 0;
       z-index: 50;
       backdrop-filter: blur(16px);
-      background: rgba(9, 6, 16, 0.78);
+      background: rgba(9, 6, 16, 0.82);
       border-bottom: 1px solid var(--border);
     }
 
@@ -99,25 +107,39 @@
       color: var(--text-primary);
     }
 
-    .brand-mark {
-      width: 40px;
-      height: 40px;
+    .dd-logo-badge {
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
-      background: linear-gradient(135deg, var(--dd-purple), var(--dd-purple-bright));
+      background: linear-gradient(135deg, #632CA6, #7C3AED);
       display: grid;
       place-items: center;
-      box-shadow: 0 0 26px var(--dd-purple-glow);
+      box-shadow: 0 0 28px var(--dd-purple-glow);
       flex-shrink: 0;
     }
 
     .brand-text strong {
-      display: block;
-      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 17px;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: 0.04em;
     }
 
-    .brand-text span {
+    .brand-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(167, 139, 250, 0.16);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      color: var(--dd-purple-light);
+    }
+
+    .brand-text span.sub {
       display: block;
       font-size: 12px;
       color: var(--text-muted);
@@ -149,7 +171,6 @@
       border-color: var(--dd-purple-light);
       color: var(--text-primary);
       background: var(--bg-card);
-      transform: translateY(-1px);
     }
 
     .gh-link.primary {
@@ -166,7 +187,7 @@
       padding: 44px 24px 80px;
     }
 
-    /* Hero split with telemetry artwork */
+    /* Hero */
     .hero {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -225,18 +246,51 @@
       max-width: 560px;
     }
 
+    /* 3D Tilted Hero Art (React Bits TiltedCard style) */
+    .tilt-stage {
+      perspective: 1100px;
+    }
+
     .hero-art {
-      background: linear-gradient(160deg, rgba(28, 20, 48, 0.92), rgba(15, 10, 26, 0.95));
+      position: relative;
+      background: linear-gradient(160deg, rgba(28, 20, 48, 0.94), rgba(15, 10, 26, 0.96));
       border: 1px solid var(--border-strong);
       border-radius: 20px;
       padding: 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(99, 44, 166, 0.22);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 42px rgba(99, 44, 166, 0.24);
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.2s ease;
+      overflow: hidden;
     }
 
     .hero-art svg {
       width: 100%;
       height: auto;
       display: block;
+      transform: translateZ(20px);
+    }
+
+    /* Spotlight overlay (React Bits SpotlightCard style) */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+      --spot-x: 50%;
+      --spot-y: 50%;
+    }
+
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(320px circle at var(--spot-x) var(--spot-y), rgba(167, 139, 250, 0.16), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .spotlight-card:hover::before {
+      opacity: 1;
     }
 
     /* Stats strip */
@@ -377,7 +431,7 @@
       pointer-events: none;
     }
 
-    /* Industry Sections & Cards */
+    /* Industry Sections & 3D Tilted Cards */
     .industry-section { margin-bottom: 48px; }
 
     .industry-header {
@@ -426,6 +480,10 @@
       .cards-grid { grid-template-columns: 1fr; }
     }
 
+    .card-3d-wrap {
+      perspective: 1100px;
+    }
+
     .demo-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -433,45 +491,55 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
     .demo-card:hover {
-      transform: translateY(-4px);
       border-color: var(--border-strong);
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(167, 139, 250, 0.16);
+      box-shadow: 0 26px 54px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(167, 139, 250, 0.18);
     }
 
-    /* Card top artwork banner */
+    /* FIXED Card Banner: side-by-side flex layout with ZERO overlap */
     .card-banner {
-      position: relative;
-      height: 118px;
       background: linear-gradient(135deg, #1E1138 0%, #120B24 100%);
       border-bottom: 1px solid var(--border);
-      overflow: hidden;
+      padding: 20px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 18px 24px;
-    }
-
-    .card-banner-art {
-      position: absolute;
-      right: 16px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 220px;
-      height: 96px;
-      opacity: 0.92;
-      pointer-events: none;
+      gap: 16px;
     }
 
     .card-banner-content {
-      position: relative;
-      z-index: 2;
       display: flex;
       align-items: center;
       gap: 14px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .card-banner-text {
+      min-width: 0;
+    }
+
+    .card-banner-art {
+      width: 148px;
+      height: 68px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    @media (max-width: 520px) {
+      .card-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .card-banner-art {
+        width: 100%;
+        height: 72px;
+      }
     }
 
     .card-logo-badge {
@@ -495,6 +563,8 @@
     .card-sub {
       font-size: 12.5px;
       color: var(--text-secondary);
+      line-height: 1.35;
+      margin-top: 2px;
     }
 
     .card-body {
@@ -530,7 +600,7 @@
     }
 
     .sim-box {
-      background: rgba(9, 6, 16, 0.6);
+      background: rgba(9, 6, 16, 0.62);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
@@ -667,7 +737,6 @@
 
     .repo-btn:hover {
       filter: brightness(1.14);
-      transform: translateY(-1px);
     }
 
     .note-bar {
@@ -714,19 +783,31 @@
   </style>
 </head>
 <body>
+  <canvas id="bgParticles" aria-hidden="true"></canvas>
+
   <header>
     <div class="topbar">
       <a class="brand" href="#top">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 3v18h18"/>
-            <path d="m7 14 4-4 3 3 6-7"/>
-            <circle cx="20" cy="6" r="1.5" fill="#22D3EE" stroke="none"/>
+        <!-- Datadog-inspired Bits Logo Mark -->
+        <div class="dd-logo-badge" aria-label="Datadog Logo">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Dog ears & head silhouette -->
+            <path d="M18 14L11 26L17 30L20 20L18 14Z" fill="#FFFFFF"/>
+            <path d="M46 14L53 26L47 30L44 20L46 14Z" fill="#FFFFFF"/>
+            <path d="M20 18C20 15.8 21.8 14 24 14H40C42.2 14 44 15.8 44 18V36C44 43.7 38.6 50 32 50C25.4 50 20 43.7 20 36V18Z" fill="#FFFFFF"/>
+            <!-- Eyes -->
+            <circle cx="26.5" cy="27" r="2.6" fill="#632CA6"/>
+            <circle cx="37.5" cy="27" r="2.6" fill="#632CA6"/>
+            <!-- Nose -->
+            <ellipse cx="32" cy="34" rx="3.8" ry="2.6" fill="#632CA6"/>
+            <!-- Telemetry chart card held in mouth -->
+            <rect x="21" y="39" width="22" height="13" rx="3" fill="#171126" stroke="#A78BFA" stroke-width="1.8"/>
+            <path d="M24 48L28.5 44L32 46.5L39 41.5" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
         <div class="brand-text">
-          <strong>Datadog Demos</strong>
-          <span>Catálogo por Indústria · esterandradem9-stack</span>
+          <strong>DATADOG <span class="brand-tag">Demos</span></strong>
+          <span class="sub">Catálogo por Indústria · esterandradem9-stack</span>
         </div>
       </a>
       <div class="topbar-actions">
@@ -734,9 +815,9 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
           </svg>
-          Repo Main (datadog-demos)
+          Repo Main
         </a>
-        <a class="gh-link primary" href="https://github.com/esterandradem9-stack?tab=repositories" target="_blank" rel="noopener noreferrer">
+        <a class="gh-link primary magnet-btn" href="https://github.com/esterandradem9-stack?tab=repositories" target="_blank" rel="noopener noreferrer">
           Ver todos os repos
         </a>
       </div>
@@ -757,60 +838,58 @@
         </p>
       </div>
 
-      <!-- Custom Datadog-style Observability Artwork -->
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 420 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="ddGrad" x1="0" y1="0" x2="420" y2="220" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.45"/>
-              <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.05"/>
-            </linearGradient>
-            <linearGradient id="lineGrad" x1="20" y1="0" x2="400" y2="0" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#A78BFA"/>
-              <stop offset="55%" stop-color="#22D3EE"/>
-              <stop offset="100%" stop-color="#34D399"/>
-            </linearGradient>
-          </defs>
-          <!-- Window chrome -->
-          <circle cx="16" cy="14" r="4" fill="#FB7185"/>
-          <circle cx="30" cy="14" r="4" fill="#FBBF24"/>
-          <circle cx="44" cy="14" r="4" fill="#34D399"/>
-          <rect x="64" y="9" width="140" height="10" rx="5" fill="#2B2045"/>
-          <rect x="330" y="8" width="76" height="12" rx="6" fill="#632CA6" fill-opacity="0.45"/>
-          <text x="344" y="17" fill="#E2CEFF" font-size="8" font-family="Inter, sans-serif" font-weight="700">LIVE · RUM/APM</text>
+      <!-- 3D Tilted Datadog Observability Artwork -->
+      <div class="tilt-stage">
+        <div class="hero-art spotlight-card tilt-3d" aria-hidden="true">
+          <svg viewBox="0 0 420 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="ddGrad" x1="0" y1="0" x2="420" y2="220" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.05"/>
+              </linearGradient>
+              <linearGradient id="lineGrad" x1="20" y1="0" x2="400" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#A78BFA"/>
+                <stop offset="55%" stop-color="#22D3EE"/>
+                <stop offset="100%" stop-color="#34D399"/>
+              </linearGradient>
+            </defs>
+            <circle cx="16" cy="14" r="4" fill="#FB7185"/>
+            <circle cx="30" cy="14" r="4" fill="#FBBF24"/>
+            <circle cx="44" cy="14" r="4" fill="#34D399"/>
+            <rect x="64" y="9" width="140" height="10" rx="5" fill="#2B2045"/>
+            <rect x="330" y="8" width="76" height="12" rx="6" fill="#632CA6" fill-opacity="0.5"/>
+            <text x="344" y="17" fill="#E2CEFF" font-size="8" font-family="Inter, sans-serif" font-weight="700">LIVE · RUM/APM</text>
 
-          <!-- Sparkline chart card -->
-          <rect x="10" y="32" width="248" height="102" rx="12" fill="#0E091A" stroke="#2B2045"/>
-          <text x="22" y="50" fill="#867BA3" font-size="9" font-family="Inter, sans-serif" font-weight="600">LATÊNCIA &amp; WEB VITALS (p95)</text>
-          <path d="M22 114 L52 104 L82 108 L112 86 L142 92 L172 64 L202 78 L236 56" stroke="url(#lineGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M22 114 L52 104 L82 108 L112 86 L142 92 L172 64 L202 78 L236 56 L236 124 L22 124 Z" fill="url(#ddGrad)"/>
-          <circle cx="172" cy="64" r="4.5" fill="#FB7185" stroke="#0E091A" stroke-width="2"/>
-          <circle cx="236" cy="56" r="4.5" fill="#34D399" stroke="#0E091A" stroke-width="2"/>
+            <rect x="10" y="32" width="248" height="102" rx="12" fill="#0E091A" stroke="#2B2045"/>
+            <text x="22" y="50" fill="#867BA3" font-size="9" font-family="Inter, sans-serif" font-weight="600">LATÊNCIA &amp; WEB VITALS (p95)</text>
+            <path d="M22 114 L52 104 L82 108 L112 86 L142 92 L172 64 L202 78 L236 56" stroke="url(#lineGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 114 L52 104 L82 108 L112 86 L142 92 L172 64 L202 78 L236 56 L236 124 L22 124 Z" fill="url(#ddGrad)"/>
+            <circle cx="172" cy="64" r="4.5" fill="#FB7185" stroke="#0E091A" stroke-width="2"/>
+            <circle cx="236" cy="56" r="4.5" fill="#34D399" stroke="#0E091A" stroke-width="2"/>
 
-          <!-- Trace waterfall mini card -->
-          <rect x="268" y="32" width="142" height="102" rx="12" fill="#0E091A" stroke="#2B2045"/>
-          <text x="280" y="50" fill="#867BA3" font-size="9" font-family="Inter, sans-serif" font-weight="600">DISTRIBUTED TRACE</text>
-          <rect x="280" y="60" width="118" height="9" rx="4.5" fill="#7C3AED"/>
-          <rect x="292" y="75" width="84" height="9" rx="4.5" fill="#22D3EE"/>
-          <rect x="308" y="90" width="68" height="9" rx="4.5" fill="#FBBF24"/>
-          <rect x="336" y="105" width="48" height="9" rx="4.5" fill="#FB7185"/>
+            <rect x="268" y="32" width="142" height="102" rx="12" fill="#0E091A" stroke="#2B2045"/>
+            <text x="280" y="50" fill="#867BA3" font-size="9" font-family="Inter, sans-serif" font-weight="600">DISTRIBUTED TRACE</text>
+            <rect x="280" y="60" width="118" height="9" rx="4.5" fill="#7C3AED"/>
+            <rect x="292" y="75" width="84" height="9" rx="4.5" fill="#22D3EE"/>
+            <rect x="308" y="90" width="68" height="9" rx="4.5" fill="#FBBF24"/>
+            <rect x="336" y="105" width="48" height="9" rx="4.5" fill="#FB7185"/>
 
-          <!-- Bottom badges -->
-          <rect x="10" y="144" width="126" height="64" rx="12" fill="#0E091A" stroke="#2B2045"/>
-          <text x="22" y="164" fill="#A78BFA" font-size="9" font-family="Inter, sans-serif" font-weight="700">SAÚDE</text>
-          <text x="22" y="182" fill="#F8F7FC" font-size="12" font-family="Inter, sans-serif" font-weight="700">Dogtor Hospital</text>
-          <text x="22" y="196" fill="#22D3EE" font-size="9" font-family="JetBrains Mono, monospace">LCP · INP · CLS · 500</text>
+            <rect x="10" y="144" width="126" height="64" rx="12" fill="#0E091A" stroke="#2B2045"/>
+            <text x="22" y="164" fill="#A78BFA" font-size="9" font-family="Inter, sans-serif" font-weight="700">SAÚDE</text>
+            <text x="22" y="182" fill="#F8F7FC" font-size="12" font-family="Inter, sans-serif" font-weight="700">Dogtor Hospital</text>
+            <text x="22" y="196" fill="#22D3EE" font-size="9" font-family="JetBrains Mono, monospace">LCP · INP · CLS · 500</text>
 
-          <rect x="146" y="144" width="128" height="64" rx="12" fill="#0E091A" stroke="#2B2045"/>
-          <text x="158" y="164" fill="#34D399" font-size="9" font-family="Inter, sans-serif" font-weight="700">FINANCEIRO</text>
-          <text x="158" y="182" fill="#F8F7FC" font-size="12" font-family="Inter, sans-serif" font-weight="700">Pedigree Bank</text>
-          <text x="158" y="196" fill="#FBBF24" font-size="9" font-family="JetBrains Mono, monospace">APM · DBM · WAF</text>
+            <rect x="146" y="144" width="128" height="64" rx="12" fill="#0E091A" stroke="#2B2045"/>
+            <text x="158" y="164" fill="#34D399" font-size="9" font-family="Inter, sans-serif" font-weight="700">FINANCEIRO</text>
+            <text x="158" y="182" fill="#F8F7FC" font-size="12" font-family="Inter, sans-serif" font-weight="700">Pedigree Bank</text>
+            <text x="158" y="196" fill="#FBBF24" font-size="9" font-family="JetBrains Mono, monospace">APM · DBM · WAF</text>
 
-          <rect x="284" y="144" width="126" height="64" rx="12" fill="#632CA6" fill-opacity="0.22" stroke="#7C3AED"/>
-          <text x="296" y="164" fill="#E2CEFF" font-size="9" font-family="Inter, sans-serif" font-weight="700">CENÁRIOS</text>
-          <text x="296" y="188" fill="#FFFFFF" font-size="22" font-family="Inter, sans-serif" font-weight="800">13+</text>
-          <text x="342" y="188" fill="#BFB6D6" font-size="9" font-family="Inter, sans-serif">falhas reais</text>
-        </svg>
+            <rect x="284" y="144" width="126" height="64" rx="12" fill="#632CA6" fill-opacity="0.22" stroke="#7C3AED"/>
+            <text x="296" y="164" fill="#E2CEFF" font-size="9" font-family="Inter, sans-serif" font-weight="700">CENÁRIOS</text>
+            <text x="296" y="188" fill="#FFFFFF" font-size="22" font-family="Inter, sans-serif" font-weight="800">13+</text>
+            <text x="342" y="188" fill="#BFB6D6" font-size="9" font-family="Inter, sans-serif">falhas reais</text>
+          </svg>
+        </div>
       </div>
     </section>
 
@@ -835,54 +914,54 @@
         <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
       </svg>
       <span>
-        <strong>Dica sobre os links:</strong> os repositórios <code>dogtor-hospital</code> e <code>bank-pedigree</code> são <strong>privados</strong> na conta <code>esterandradem9-stack</code>. Se o GitHub mostrar 404 ao abrir, confirme que o navegador está logado nessa conta (e não em outra).
+        <strong>Dica sobre os links:</strong> os repositórios <code>dogtor-hospital</code> e <code>bank-pedigree</code> são <strong>privados</strong> na conta <code>esterandradem9-stack</code>. Se o GitHub mostrar 404 ao abrir, confirme que o navegador está logado nessa conta.
       </span>
     </div>
   </main>
 
   <footer>
     <span>Repositório principal: <a href="https://github.com/esterandradem9-stack/datadog-demos" target="_blank" rel="noopener noreferrer">esterandradem9-stack/datadog-demos</a></span>
-    <span>Identidade visual Datadog (<code>#632CA6</code>)</span>
+    <span>Identidade visual Datadog (<code>#632CA6</code>) · Efeitos 3D React Bits</span>
   </footer>
 
   <script>
     const ICONS = {
       grid: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`,
-      health: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg>`,
-      finance: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 2 7h20Z"/></svg>`,
+      health: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg>`,
+      finance: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 2 7h20Z"/></svg>`,
       layers: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
       apps: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>`,
-      bolt: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+      bolt: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
       radar: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>`,
       perf: `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>`,
       err: `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
       sec: `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
-      spark: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>`,
+      spark: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>`,
       copy: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
       check: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`
     };
 
     const BANNERS = {
       "dogtor-hospital": `
-        <svg class="card-banner-art" viewBox="0 0 220 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="18" y="10" width="188" height="76" rx="10" fill="#0B0714" stroke="#3B2963"/>
-          <path d="M30 56 H64 L74 34 L86 72 L98 44 L108 56 H144" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="154" y="24" width="38" height="10" rx="5" fill="#FB7185" fill-opacity="0.35"/>
-          <rect x="154" y="42" width="38" height="10" rx="5" fill="#FBBF24" fill-opacity="0.35"/>
-          <rect x="154" y="60" width="38" height="10" rx="5" fill="#34D399" fill-opacity="0.35"/>
-          <circle cx="98" cy="44" r="3.5" fill="#A78BFA"/>
+        <svg class="card-banner-art" viewBox="0 0 160 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="156" height="68" rx="10" fill="#0B0714" stroke="#3B2963"/>
+          <path d="M14 42 H42 L50 22 L60 54 L70 32 L78 42 H104" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="112" y="16" width="34" height="8" rx="4" fill="#FB7185" fill-opacity="0.4"/>
+          <rect x="112" y="31" width="34" height="8" rx="4" fill="#FBBF24" fill-opacity="0.4"/>
+          <rect x="112" y="46" width="34" height="8" rx="4" fill="#34D399" fill-opacity="0.4"/>
+          <circle cx="70" cy="32" r="3" fill="#A78BFA"/>
         </svg>`,
       "bank-pedigree": `
-        <svg class="card-banner-art" viewBox="0 0 220 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="18" y="10" width="188" height="76" rx="10" fill="#0B0714" stroke="#3B2963"/>
-          <line x1="62" y1="48" x2="110" y2="28" stroke="#7C3AED" stroke-width="1.8"/>
-          <line x1="62" y1="48" x2="110" y2="68" stroke="#22D3EE" stroke-width="1.8"/>
-          <line x1="110" y1="28" x2="168" y2="48" stroke="#FBBF24" stroke-width="1.8"/>
-          <line x1="110" y1="68" x2="168" y2="48" stroke="#34D399" stroke-width="1.8"/>
-          <circle cx="62" cy="48" r="11" fill="#632CA6" stroke="#A78BFA" stroke-width="1.6"/>
-          <circle cx="110" cy="28" r="9" fill="#171126" stroke="#22D3EE" stroke-width="1.6"/>
-          <circle cx="110" cy="68" r="9" fill="#171126" stroke="#FB7185" stroke-width="1.6"/>
-          <circle cx="168" cy="48" r="11" fill="#171126" stroke="#34D399" stroke-width="1.6"/>
+        <svg class="card-banner-art" viewBox="0 0 160 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="156" height="68" rx="10" fill="#0B0714" stroke="#3B2963"/>
+          <line x1="34" y1="36" x2="80" y2="20" stroke="#7C3AED" stroke-width="1.8"/>
+          <line x1="34" y1="36" x2="80" y2="52" stroke="#22D3EE" stroke-width="1.8"/>
+          <line x1="80" y1="20" x2="128" y2="36" stroke="#FBBF24" stroke-width="1.8"/>
+          <line x1="80" y1="52" x2="128" y2="36" stroke="#34D399" stroke-width="1.8"/>
+          <circle cx="34" cy="36" r="9" fill="#632CA6" stroke="#A78BFA" stroke-width="1.6"/>
+          <circle cx="80" cy="20" r="7.5" fill="#171126" stroke="#22D3EE" stroke-width="1.6"/>
+          <circle cx="80" cy="52" r="7.5" fill="#171126" stroke="#FB7185" stroke-width="1.6"/>
+          <circle cx="128" cy="36" r="9" fill="#171126" stroke="#34D399" stroke-width="1.6"/>
         </svg>`
     };
 
@@ -942,6 +1021,54 @@
       return found ? ICONS[found.industryIcon] : ICONS.grid;
     }
 
+    function animateCountUp(el, target) {
+      const start = performance.now();
+      const duration = 700;
+      function frame(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(eased * target);
+        if (p < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function bindInteractiveEffects() {
+      // SpotlightCard + TiltedCard 3D
+      document.querySelectorAll(".spotlight-card").forEach(card => {
+        card.onmousemove = e => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty("--spot-x", `${x}px`);
+          card.style.setProperty("--spot-y", `${y}px`);
+          if (card.classList.contains("tilt-3d")) {
+            const rx = ((y / rect.height) - 0.5) * -7;
+            const ry = ((x / rect.width) - 0.5) * 7;
+            card.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+          }
+        };
+        card.onmouseleave = () => {
+          if (card.classList.contains("tilt-3d")) {
+            card.style.transform = "rotateX(0deg) rotateY(0deg) translateY(0px)";
+          }
+        };
+      });
+
+      // Magnet buttons
+      document.querySelectorAll(".magnet-btn").forEach(btn => {
+        btn.onmousemove = e => {
+          const r = btn.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
+          const dy = (e.clientY - (r.top + r.height / 2)) * 0.16;
+          btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+        };
+        btn.onmouseleave = () => {
+          btn.style.transform = "translate(0px, 0px)";
+        };
+      });
+    }
+
     function renderStats() {
       const items = [
         { icon: ICONS.layers, value: industries.length - 1, label: "Indústrias cobertas" },
@@ -949,18 +1076,23 @@
         { icon: ICONS.bolt, value: DEMOS.reduce((a, d) => a + d.simulations.length, 0), label: "Cenários simulados" },
         { icon: ICONS.radar, value: new Set(DEMOS.flatMap(d => d.products)).size, label: "Produtos Datadog" }
       ];
-      document.getElementById("stats").innerHTML = items
+      const statsEl = document.getElementById("stats");
+      statsEl.innerHTML = items
         .map(
           i => `
-          <div class="stat-card">
+          <div class="stat-card spotlight-card">
             <div class="stat-icon">${i.icon}</div>
             <div>
-              <div class="stat-value">${i.value}</div>
+              <div class="stat-value" data-target="${i.value}">0</div>
               <div class="stat-label">${i.label}</div>
             </div>
           </div>`
         )
         .join("");
+
+      statsEl.querySelectorAll(".stat-value").forEach(el => {
+        animateCountUp(el, Number(el.dataset.target));
+      });
     }
 
     function renderTabs() {
@@ -1026,58 +1158,60 @@
               ${demos
                 .map(
                   demo => `
-                <article class="demo-card">
-                  <div class="card-banner">
-                    <div class="card-banner-content">
-                      <div class="card-logo-badge">${ICONS[demo.industryIcon]}</div>
-                      <div>
-                        <h3 class="card-title">${demo.name}</h3>
-                        <div class="card-sub">${demo.industrySub}</div>
+                <div class="card-3d-wrap">
+                  <article class="demo-card spotlight-card tilt-3d">
+                    <div class="card-banner">
+                      <div class="card-banner-content">
+                        <div class="card-logo-badge">${ICONS[demo.industryIcon]}</div>
+                        <div class="card-banner-text">
+                          <h3 class="card-title">${demo.name}</h3>
+                          <div class="card-sub">${demo.industrySub}</div>
+                        </div>
+                      </div>
+                      ${BANNERS[demo.id] || ""}
+                    </div>
+
+                    <div class="card-body">
+                      <p class="card-desc">${demo.description}</p>
+
+                      <div class="dd-products">
+                        ${demo.products.map(p => `<span class="dd-pill">${ICONS.spark} ${p}</span>`).join("")}
+                      </div>
+
+                      <div class="sim-box">
+                        <div class="sim-box-title">${ICONS.bolt} O que é simulado na aplicação</div>
+                        <ul class="sim-list">
+                          ${demo.simulations
+                            .map(
+                              s => `
+                            <li class="sim-item">
+                              <span class="sim-tag ${s.type}">${ICONS[s.type]} ${s.tag}</span>
+                              <span>${s.text}</span>
+                            </li>`
+                            )
+                            .join("")}
+                        </ul>
+                      </div>
+
+                      <div class="card-footer">
+                        <div class="stack-list">
+                          ${demo.stack.map(st => `<span class="stack-chip">${st}</span>`).join("")}
+                        </div>
+                        <div class="card-actions">
+                          <button type="button" class="copy-btn" data-url="${demo.repoUrl}">
+                            ${ICONS.copy} <span>Copiar URL</span>
+                          </button>
+                          <a class="repo-btn magnet-btn" href="${demo.repoUrl}" target="_blank" rel="noopener noreferrer">
+                            Abrir no GitHub
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                              <path d="M7 17 17 7M7 7h10v10"/>
+                            </svg>
+                          </a>
+                        </div>
                       </div>
                     </div>
-                    ${BANNERS[demo.id] || ""}
-                  </div>
-
-                  <div class="card-body">
-                    <p class="card-desc">${demo.description}</p>
-
-                    <div class="dd-products">
-                      ${demo.products.map(p => `<span class="dd-pill">${ICONS.spark} ${p}</span>`).join("")}
-                    </div>
-
-                    <div class="sim-box">
-                      <div class="sim-box-title">${ICONS.bolt} O que é simulado na aplicação</div>
-                      <ul class="sim-list">
-                        ${demo.simulations
-                          .map(
-                            s => `
-                          <li class="sim-item">
-                            <span class="sim-tag ${s.type}">${ICONS[s.type]} ${s.tag}</span>
-                            <span>${s.text}</span>
-                          </li>`
-                          )
-                          .join("")}
-                      </ul>
-                    </div>
-
-                    <div class="card-footer">
-                      <div class="stack-list">
-                        ${demo.stack.map(st => `<span class="stack-chip">${st}</span>`).join("")}
-                      </div>
-                      <div class="card-actions">
-                        <button type="button" class="copy-btn" data-url="${demo.repoUrl}">
-                          ${ICONS.copy} <span>Copiar URL</span>
-                        </button>
-                        <a class="repo-btn" href="${demo.repoUrl}" target="_blank" rel="noopener noreferrer">
-                          Abrir no GitHub
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                            <path d="M7 17 17 7M7 7h10v10"/>
-                          </svg>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </article>`
+                  </article>
+                </div>`
                 )
                 .join("")}
             </div>
@@ -1096,7 +1230,43 @@
           }
         });
       });
+
+      bindInteractiveEffects();
     }
+
+    // Subtle floating Datadog purple particles background
+    (function initParticles() {
+      const canvas = document.getElementById("bgParticles");
+      const ctx = canvas.getContext("2d");
+      let w, h, pts;
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        pts = Array.from({ length: 34 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 1.8 + 0.8,
+          c: Math.random() > 0.25 ? "rgba(167,139,250,0.45)" : "rgba(34,211,238,0.4)"
+        }));
+      }
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of pts) {
+          p.x = (p.x + p.vx + w) % w;
+          p.y = (p.y + p.vy + h) % h;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.c;
+          ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+      window.addEventListener("resize", resize);
+      resize();
+      tick();
+    })();
 
     document.getElementById("searchInput").addEventListener("input", e => {
       searchQuery = e.target.value.trim();
