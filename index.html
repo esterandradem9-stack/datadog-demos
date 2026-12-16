@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Datadog Demos · Catálogo por Indústria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --dd-purple: #632CA6;
+      --dd-purple-bright: #7C3AED;
+      --dd-purple-light: #A78BFA;
+      --dd-purple-glow: rgba(99, 44, 166, 0.35);
+      --bg-base: #0B0812;
+      --bg-surface: #140F20;
+      --bg-card: #1A1329;
+      --bg-card-hover: #211834;
+      --border: #2D2247;
+      --border-strong: #4A3675;
+      --text-primary: #F8F7FC;
+      --text-secondary: #B8B0CC;
+      --text-muted: #847A9E;
+      --cyan: #22D3EE;
+      --emerald: #34D399;
+      --amber: #FBBF24;
+      --rose: #FB7185;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(99, 44, 166, 0.32), transparent),
+        radial-gradient(ellipse 50% 40% at 90% 10%, rgba(124, 58, 237, 0.14), transparent);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Topbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 8, 18, 0.8);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--dd-purple), var(--dd-purple-bright));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 24px var(--dd-purple-glow);
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .gh-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .gh-link:hover {
+      border-color: var(--dd-purple-light);
+      color: var(--text-primary);
+      background: var(--bg-card);
+    }
+
+    /* Main container */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      margin-bottom: 40px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(99, 44, 166, 0.2);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+      color: var(--dd-purple-light);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      color: var(--text-primary);
+    }
+
+    .hero p {
+      max-width: 680px;
+      font-size: 16px;
+      color: var(--text-secondary);
+    }
+
+    /* Stats strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin: 28px 0 36px;
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+
+    .stat-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Controls: Industry navigation + Search */
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .industry-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--dd-purple), var(--dd-purple-bright));
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: 0 6px 20px var(--dd-purple-glow);
+    }
+
+    .tab-count {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 260px;
+      flex: 0 1 320px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-box input:focus {
+      border-color: var(--dd-purple-light);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* Industry Sections & Demo Cards */
+    .industry-section {
+      margin-bottom: 44px;
+    }
+
+    .industry-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .industry-badge {
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      background: rgba(99, 44, 166, 0.22);
+      color: var(--dd-purple-light);
+      border: 1px solid rgba(167, 139, 250, 0.28);
+    }
+
+    .industry-header h2 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+      gap: 22px;
+    }
+
+    @media (max-width: 560px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .demo-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .demo-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(167, 139, 250, 0.12);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-emoji {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(99, 44, 166, 0.2);
+      border: 1px solid rgba(167, 139, 250, 0.25);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .card-repo-name {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .visibility-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .dd-products {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .dd-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(99, 44, 166, 0.28);
+      color: #D8B4FE;
+      border: 1px solid rgba(167, 139, 250, 0.35);
+    }
+
+    .sim-box {
+      background: rgba(11, 8, 18, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .sim-box-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--dd-purple-light);
+      margin-bottom: 10px;
+    }
+
+    .sim-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sim-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .sim-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(34, 211, 238, 0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sim-tag.err {
+      background: rgba(251, 113, 133, 0.12);
+      color: var(--rose);
+      border-color: rgba(251, 113, 133, 0.28);
+    }
+
+    .sim-tag.perf {
+      background: rgba(251, 191, 36, 0.12);
+      color: var(--amber);
+      border-color: rgba(251, 191, 36, 0.28);
+    }
+
+    .sim-tag.sec {
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--emerald);
+      border-color: rgba(52, 211, 153, 0.28);
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stack-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stack-chip {
+      font-size: 11px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .repo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--dd-purple), var(--dd-purple-bright));
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: filter 0.18s ease, transform 0.18s ease;
+    }
+
+    .repo-btn:hover {
+      filter: brightness(1.12);
+      transform: translateY(-1px);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 64px 24px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 18px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--dd-purple-light);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <a class="brand" href="#top">
+        <div class="brand-mark">DD</div>
+        <div class="brand-text">
+          <strong>Datadog Demos</strong>
+          <span>Catálogo por Indústria · esterandradem9-stack</span>
+        </div>
+      </a>
+      <div class="topbar-actions">
+        <a class="gh-link" href="https://github.com/esterandradem9-stack" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          GitHub · esterandradem9-stack
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-eyebrow">Datadog Observability &amp; Security Demos</div>
+      <h1>Aplicações de Demo por Indústria</h1>
+      <p>
+        Repositório central com as aplicações de demonstração da Datadog organizadas por setor.
+        Navegue por indústria, veja exatamente quais falhas e métricas cada app simula e acesse o código-fonte no GitHub.
+      </p>
+
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section class="controls" aria-label="Filtros do catálogo">
+      <div class="industry-tabs" id="industryTabs" role="tablist"></div>
+      <div class="search-box">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Buscar por indústria, produto ou simulação..." aria-label="Buscar demos" />
+      </div>
+    </section>
+
+    <div id="catalogContainer"></div>
+  </main>
+
+  <footer>
+    <span>Catálogo mantido em <strong>esterandradem9-stack/datadog-demos</strong></span>
+    <span>Identidade visual inspirada na paleta Datadog (<code>#632CA6</code>)</span>
+  </footer>
+
+  <script>
+    const DEMOS = [
+      {
+        id: "dogtor-hospital",
+        name: "Dogtor Hospital",
+        repoName: "esterandradem9-stack/dogtor-hospital",
+        repoUrl: "https://github.com/esterandradem9-stack/dogtor-hospital",
+        visibility: "Privado",
+        industry: "Saúde",
+        industrySub: "Hospital Veterinário & Portal do Paciente",
+        emoji: "🩺",
+        description:
+          "Site institucional, fluxo de agendamento de consultas e portal do paciente (exames, planos e carteirinha) com suíte controlável de degradações de frontend para demonstrações de Datadog RUM.",
+        products: ["RUM", "Core Web Vitals", "Error Tracking", "Session Replay"],
+        stack: ["React 19", "TypeScript", "Vite", "Tailwind CSS"],
+        simulations: [
+          { tag: "LCP", type: "perf", text: "Imagem hero lenta via endpoint /__sim/slow-image com atraso e tamanho configuráveis (1–8 s)." },
+          { tag: "INP", type: "perf", text: "Bloqueio síncrono da main thread ao clicar em CTAs e botões de agendamento (200–3000 ms)." },
+          { tag: "CLS", type: "perf", text: "Injeção tardia de banners no topo da página e na seção de agendamento gerando layout shift." },
+          { tag: "JS Error", type: "err", text: "TypeError não tratado ao confirmar consulta (modo throw) para detecção no Error Tracking." },
+          { tag: "HTTP 500", type: "err", text: "Falha controlada em POST /__sim/booking com retorno 500 e banner de erro no agendamento." }
+        ]
+      },
+      {
+        id: "bank-pedigree",
+        name: "Pedigree Bank",
+        repoName: "esterandradem9-stack/bank-pedigree",
+        repoUrl: "https://github.com/esterandradem9-stack/bank-pedigree",
+        visibility: "Privado",
+        industry: "Serviços Financeiros",
+        industrySub: "Banco Digital & Microsserviços (Pix, Cartão e Cashback)",
+        emoji: "🏦",
+        description:
+          "Banco digital fictício em arquitetura de microsserviços (Node.js, Python, Postgres e Redis) com painel do apresentador (/chaos) e 8 cenários controláveis que geram telemetria real ponta a ponta.",
+        products: ["APM", "Database Monitoring", "Logs", "Continuous Profiler", "RUM", "AppSec / In-App WAF", "Code Security"],
+        stack: ["React", "Node.js / Express", "Python / FastAPI", "PostgreSQL", "Redis", "Docker Compose"],
+        simulations: [
+          { tag: "Slow Query", type: "perf", text: "query_lenta_antifraude: consulta sem índice em 2M de linhas elevando o Pix de ~0,1 s para ~3,5 s." },
+          { tag: "N+1 SQL", type: "perf", text: "n_mais_um_extrato: extrato executando 1 query por transação (2 → 32 consultas no Postgres)." },
+          { tag: "Rate Limit", type: "err", text: "rate_limit_racaomax: parceiro devolve 429 e serviço de cashback responde 502." },
+          { tag: "Memory Leak", type: "perf", text: "vazamento_memoria: serviço de notificação retém objetos em memória para análise no Profiler." },
+          { tag: "Deploy Reg.", type: "err", text: "regressao_deploy: tráfego parcial no pix-au-au 1.3.0 gerando ~15% de PixAuAuInternalError." },
+          { tag: "Timeout", type: "err", text: "timeout_cascata: leitura lenta na conta estoura o timeout do Pix e o BFF retorna 504." },
+          { tag: "Frontend Err", type: "err", text: "erro_frontend: resposta fora do contrato ao bloquear cartão gerando erro real de JS." },
+          { tag: "In-App WAF", type: "sec", text: "pix_suspeito: teste de regra de segurança com bloqueio HTTP 403 no Pix suspeito." }
+        ]
+      }
+    ];
+
+    let activeIndustry = "Todas";
+    let searchQuery = "";
+
+    const industries = ["Todas", ...Array.from(new Set(DEMOS.map(d => d.industry)))];
+
+    function renderStats() {
+      const totalDemos = DEMOS.length;
+      const totalIndustries = industries.length - 1;
+      const totalSimulations = DEMOS.reduce((acc, d) => acc + d.simulations.length, 0);
+      const totalProducts = new Set(DEMOS.flatMap(d => d.products)).size;
+
+      const items = [
+        { value: totalIndustries, label: "Indústrias cobertas" },
+        { value: totalDemos, label: "Aplicações de demo" },
+        { value: totalSimulations, label: "Cenários simulados" },
+        { value: totalProducts, label: "Produtos Datadog" }
+      ];
+
+      document.getElementById("stats").innerHTML = items
+        .map(
+          item => `
+          <div class="stat-card">
+            <div class="stat-value">${item.value}</div>
+            <div class="stat-label">${item.label}</div>
+          </div>`
+        )
+        .join("");
+    }
+
+    function renderTabs() {
+      const container = document.getElementById("industryTabs");
+      container.innerHTML = industries
+        .map(ind => {
+          const count = ind === "Todas" ? DEMOS.length : DEMOS.filter(d => d.industry === ind).length;
+          const isActive = ind === activeIndustry ? "active" : "";
+          return `
+            <button class="tab-btn ${isActive}" role="tab" aria-selected="${ind === activeIndustry}" data-industry="${ind}">
+              <span>${ind}</span>
+              <span class="tab-count">${count}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      container.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeIndustry = btn.dataset.industry;
+          renderTabs();
+          renderCatalog();
+        });
+      });
+    }
+
+    function matchesSearch(demo, q) {
+      if (!q) return true;
+      const haystack = [
+        demo.name,
+        demo.repoName,
+        demo.industry,
+        demo.industrySub,
+        demo.description,
+        ...demo.products,
+        ...demo.stack,
+        ...demo.simulations.map(s => `${s.tag} ${s.text}`)
+      ]
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(q.toLowerCase());
+    }
+
+    function renderCatalog() {
+      const container = document.getElementById("catalogContainer");
+      const filtered = DEMOS.filter(
+        d => (activeIndustry === "Todas" || d.industry === activeIndustry) && matchesSearch(d, searchQuery)
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p>Nenhuma demo encontrada para "<strong>${searchQuery}</strong>".</p>
+          </div>
+        `;
+        return;
+      }
+
+      const grouped = filtered.reduce((acc, demo) => {
+        acc[demo.industry] = acc[demo.industry] || [];
+        acc[demo.industry].push(demo);
+        return acc;
+      }, {});
+
+      container.innerHTML = Object.entries(grouped)
+        .map(
+          ([industry, demos]) => `
+          <section class="industry-section">
+            <div class="industry-header">
+              <span class="industry-badge">Indústria</span>
+              <h2>${industry}</h2>
+            </div>
+            <div class="cards-grid">
+              ${demos
+                .map(
+                  demo => `
+                <article class="demo-card">
+                  <div class="card-top">
+                    <div class="card-title-group">
+                      <div class="card-emoji" aria-hidden="true">${demo.emoji}</div>
+                      <div>
+                        <h3 class="card-title">${demo.name}</h3>
+                        <div class="card-repo-name">${demo.industrySub}</div>
+                      </div>
+                    </div>
+                    <span class="visibility-pill">${demo.visibility}</span>
+                  </div>
+
+                  <p class="card-desc">${demo.description}</p>
+
+                  <div class="dd-products">
+                    ${demo.products.map(p => `<span class="dd-pill">${p}</span>`).join("")}
+                  </div>
+
+                  <div class="sim-box">
+                    <div class="sim-box-title">O que é simulado na aplicação</div>
+                    <ul class="sim-list">
+                      ${demo.simulations
+                        .map(
+                          s => `
+                        <li class="sim-item">
+                          <span class="sim-tag ${s.type}">${s.tag}</span>
+                          <span>${s.text}</span>
+                        </li>`
+                        )
+                        .join("")}
+                    </ul>
+                  </div>
+
+                  <div class="card-footer">
+                    <div class="stack-list">
+                      ${demo.stack.map(st => `<span class="stack-chip">${st}</span>`).join("")}
+                    </div>
+                    <a class="repo-btn" href="${demo.repoUrl}" target="_blank" rel="noopener noreferrer">
+                      Abrir repositório
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                        <path d="M7 17 17 7M7 7h10v10"/>
+                      </svg>
+                    </a>
+                  </div>
+                </article>`
+                )
+                .join("")}
+            </div>
+          </section>`
+        )
+        .join("");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value.trim();
+      renderCatalog();
+    });
+
+    renderStats();
+    renderTabs();
+    renderCatalog();
+  </script>
+</body>
+</html>
