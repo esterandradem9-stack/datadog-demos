@@ -6,60 +6,84 @@
   <title>Datadog Demos · Catálogo por Indústria</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --dd-purple: #632CA6;
       --dd-purple-bright: #7C3AED;
       --dd-purple-light: #A78BFA;
-      --dd-purple-glow: rgba(99, 44, 166, 0.35);
-      --bg-base: #0B0812;
-      --bg-surface: #140F20;
-      --bg-card: #1A1329;
-      --bg-card-hover: #211834;
-      --border: #2D2247;
-      --border-strong: #4A3675;
+      --dd-purple-soft: rgba(99, 44, 166, 0.22);
+      --dd-purple-glow: rgba(124, 58, 237, 0.38);
+      --bg-base: #090610;
+      --bg-surface: #120D1E;
+      --bg-card: #171126;
+      --bg-card-hover: #1E1633;
+      --border: #2B2045;
+      --border-strong: #4C3580;
       --text-primary: #F8F7FC;
-      --text-secondary: #B8B0CC;
-      --text-muted: #847A9E;
+      --text-secondary: #BFB6D6;
+      --text-muted: #867BA3;
       --cyan: #22D3EE;
       --emerald: #34D399;
       --amber: #FBBF24;
       --rose: #FB7185;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: var(--bg-base);
-      background-image:
-        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(99, 44, 166, 0.32), transparent),
-        radial-gradient(ellipse 50% 40% at 90% 10%, rgba(124, 58, 237, 0.14), transparent);
       color: var(--text-primary);
       min-height: 100vh;
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
     }
+
+    /* Subtle telemetry grid background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(167, 139, 250, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(167, 139, 250, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 45% at 50% -10%, rgba(99, 44, 166, 0.36), transparent),
+        radial-gradient(ellipse 40% 35% at 92% 12%, rgba(34, 211, 238, 0.12), transparent),
+        radial-gradient(ellipse 40% 35% at 8% 35%, rgba(124, 58, 237, 0.14), transparent);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header, main, footer { position: relative; z-index: 1; }
 
     /* Topbar */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      backdrop-filter: blur(14px);
-      background: rgba(11, 8, 18, 0.8);
+      backdrop-filter: blur(16px);
+      background: rgba(9, 6, 16, 0.78);
       border-bottom: 1px solid var(--border);
     }
 
     .topbar {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 16px 24px;
+      padding: 14px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -76,23 +100,21 @@
     }
 
     .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       background: linear-gradient(135deg, var(--dd-purple), var(--dd-purple-bright));
       display: grid;
       place-items: center;
-      box-shadow: 0 0 24px var(--dd-purple-glow);
-      font-weight: 800;
-      font-size: 16px;
-      letter-spacing: -0.04em;
+      box-shadow: 0 0 26px var(--dd-purple-glow);
+      flex-shrink: 0;
     }
 
     .brand-text strong {
       display: block;
       font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
 
     .brand-text span {
@@ -104,7 +126,8 @@
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .gh-link {
@@ -118,7 +141,7 @@
       color: var(--text-secondary);
       text-decoration: none;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       transition: all 0.2s ease;
     }
 
@@ -126,71 +149,137 @@
       border-color: var(--dd-purple-light);
       color: var(--text-primary);
       background: var(--bg-card);
+      transform: translateY(-1px);
     }
 
-    /* Main container */
+    .gh-link.primary {
+      background: linear-gradient(135deg, var(--dd-purple), var(--dd-purple-bright));
+      border-color: transparent;
+      color: #FFF;
+      box-shadow: 0 6px 18px var(--dd-purple-glow);
+    }
+
+    /* Main */
     main {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 48px 24px 80px;
+      padding: 44px 24px 80px;
     }
 
-    /* Hero */
+    /* Hero split with telemetry artwork */
     .hero {
-      margin-bottom: 40px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
     }
 
     .hero-eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
-      background: rgba(99, 44, 166, 0.2);
-      border: 1px solid rgba(167, 139, 250, 0.3);
+      background: rgba(99, 44, 166, 0.22);
+      border: 1px solid rgba(167, 139, 250, 0.35);
       color: var(--dd-purple-light);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       margin-bottom: 16px;
     }
 
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
     .hero h1 {
-      font-size: clamp(28px, 4vw, 44px);
+      font-size: clamp(30px, 4.2vw, 46px);
       font-weight: 800;
       letter-spacing: -0.03em;
-      line-height: 1.15;
+      line-height: 1.12;
       margin-bottom: 14px;
       color: var(--text-primary);
     }
 
     .hero p {
-      max-width: 680px;
-      font-size: 16px;
+      font-size: 15.5px;
       color: var(--text-secondary);
+      max-width: 560px;
+    }
+
+    .hero-art {
+      background: linear-gradient(160deg, rgba(28, 20, 48, 0.92), rgba(15, 10, 26, 0.95));
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(99, 44, 166, 0.22);
+    }
+
+    .hero-art svg {
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
     /* Stats strip */
     .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 14px;
-      margin: 28px 0 36px;
+      margin: 0 0 36px;
     }
 
     .stat-card {
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 20px;
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .stat-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .stat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(99, 44, 166, 0.22);
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      display: grid;
+      place-items: center;
+      color: var(--dd-purple-light);
+      flex-shrink: 0;
     }
 
     .stat-value {
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 800;
       color: var(--text-primary);
-      letter-spacing: -0.02em;
+      line-height: 1.1;
     }
 
     .stat-label {
@@ -199,14 +288,14 @@
       margin-top: 2px;
     }
 
-    /* Controls: Industry navigation + Search */
+    /* Controls */
     .controls {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 28px;
+      margin-bottom: 30px;
       padding-bottom: 20px;
       border-bottom: 1px solid var(--border);
     }
@@ -223,8 +312,8 @@
       border: 1px solid var(--border);
       background: var(--bg-surface);
       color: var(--text-secondary);
-      padding: 9px 16px;
-      border-radius: 10px;
+      padding: 10px 16px;
+      border-radius: 12px;
       font-family: inherit;
       font-size: 13px;
       font-weight: 600;
@@ -243,56 +332,53 @@
       background: linear-gradient(135deg, var(--dd-purple), var(--dd-purple-bright));
       border-color: transparent;
       color: #FFFFFF;
-      box-shadow: 0 6px 20px var(--dd-purple-glow);
+      box-shadow: 0 6px 22px var(--dd-purple-glow);
     }
 
     .tab-count {
       font-size: 11px;
       padding: 2px 7px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
     }
 
     .search-box {
       position: relative;
       min-width: 260px;
-      flex: 0 1 320px;
+      flex: 0 1 340px;
     }
 
     .search-box input {
       width: 100%;
-      padding: 10px 14px 10px 38px;
-      border-radius: 10px;
+      padding: 11px 14px 11px 40px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--bg-surface);
       color: var(--text-primary);
       font-family: inherit;
       font-size: 13px;
       outline: none;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .search-box input::placeholder {
-      color: var(--text-muted);
-    }
+    .search-box input::placeholder { color: var(--text-muted); }
 
     .search-box input:focus {
       border-color: var(--dd-purple-light);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18);
     }
 
     .search-icon {
       position: absolute;
-      left: 12px;
+      left: 13px;
       top: 50%;
       transform: translateY(-50%);
       color: var(--text-muted);
       pointer-events: none;
     }
 
-    /* Industry Sections & Demo Cards */
-    .industry-section {
-      margin-bottom: 44px;
-    }
+    /* Industry Sections & Cards */
+    .industry-section { margin-bottom: 48px; }
 
     .industry-header {
       display: flex;
@@ -301,99 +387,122 @@
       margin-bottom: 18px;
     }
 
-    .industry-badge {
-      padding: 5px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      background: rgba(99, 44, 166, 0.22);
+    .industry-icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(99, 44, 166, 0.35), rgba(124, 58, 237, 0.18));
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      display: grid;
+      place-items: center;
       color: var(--dd-purple-light);
-      border: 1px solid rgba(167, 139, 250, 0.28);
     }
 
     .industry-header h2 {
-      font-size: 20px;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .industry-tag {
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
     }
 
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+      gap: 24px;
     }
 
-    @media (max-width: 560px) {
-      .cards-grid {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 580px) {
+      .cards-grid { grid-template-columns: 1fr; }
     }
 
     .demo-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
+      border-radius: 20px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
     .demo-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
       border-color: var(--border-strong);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(167, 139, 250, 0.12);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(167, 139, 250, 0.16);
     }
 
-    .card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .card-title-group {
+    /* Card top artwork banner */
+    .card-banner {
+      position: relative;
+      height: 118px;
+      background: linear-gradient(135deg, #1E1138 0%, #120B24 100%);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
       display: flex;
       align-items: center;
-      gap: 12px;
+      justify-content: space-between;
+      padding: 18px 24px;
     }
 
-    .card-emoji {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(99, 44, 166, 0.2);
-      border: 1px solid rgba(167, 139, 250, 0.25);
+    .card-banner-art {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 220px;
+      height: 96px;
+      opacity: 0.92;
+      pointer-events: none;
+    }
+
+    .card-banner-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .card-logo-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--dd-purple), var(--dd-purple-bright));
       display: grid;
       place-items: center;
-      font-size: 22px;
+      color: #FFF;
+      box-shadow: 0 10px 24px rgba(99, 44, 166, 0.45);
       flex-shrink: 0;
     }
 
     .card-title {
-      font-size: 19px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
 
-    .card-repo-name {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    .card-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
     }
 
-    .visibility-pill {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      white-space: nowrap;
+    .card-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      flex: 1;
     }
 
     .card-desc {
@@ -408,55 +517,64 @@
     }
 
     .dd-pill {
-      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 4px 10px;
+      padding: 5px 10px;
       border-radius: 999px;
       background: rgba(99, 44, 166, 0.28);
-      color: #D8B4FE;
+      color: #E2CEFF;
       border: 1px solid rgba(167, 139, 250, 0.35);
     }
 
     .sim-box {
-      background: rgba(11, 8, 18, 0.55);
+      background: rgba(9, 6, 16, 0.6);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 16px;
     }
 
     .sim-box-title {
-      font-size: 11px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--dd-purple-light);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .sim-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
     }
 
     .sim-item {
       display: flex;
       align-items: flex-start;
-      gap: 8px;
+      gap: 9px;
       font-size: 13px;
       color: var(--text-secondary);
     }
 
     .sim-tag {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
       font-size: 11px;
       font-weight: 600;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 6px;
       background: rgba(34, 211, 238, 0.12);
       color: var(--cyan);
-      border: 1px solid rgba(34, 211, 238, 0.25);
+      border: 1px solid rgba(34, 211, 238, 0.28);
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -464,24 +582,24 @@
     .sim-tag.err {
       background: rgba(251, 113, 133, 0.12);
       color: var(--rose);
-      border-color: rgba(251, 113, 133, 0.28);
+      border-color: rgba(251, 113, 133, 0.3);
     }
 
     .sim-tag.perf {
       background: rgba(251, 191, 36, 0.12);
       color: var(--amber);
-      border-color: rgba(251, 191, 36, 0.28);
+      border-color: rgba(251, 191, 36, 0.3);
     }
 
     .sim-tag.sec {
       background: rgba(52, 211, 153, 0.12);
       color: var(--emerald);
-      border-color: rgba(52, 211, 153, 0.28);
+      border-color: rgba(52, 211, 153, 0.3);
     }
 
     .card-footer {
       margin-top: auto;
-      padding-top: 14px;
+      padding-top: 16px;
       border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -499,9 +617,37 @@
     .stack-chip {
       font-size: 11px;
       color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.06);
       padding: 3px 8px;
       border-radius: 6px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .copy-btn {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--dd-purple-light);
+      color: var(--text-primary);
     }
 
     .repo-btn {
@@ -515,12 +661,26 @@
       text-decoration: none;
       font-size: 13px;
       font-weight: 600;
+      box-shadow: 0 6px 18px rgba(99, 44, 166, 0.35);
       transition: filter 0.18s ease, transform 0.18s ease;
     }
 
     .repo-btn:hover {
-      filter: brightness(1.12);
+      filter: brightness(1.14);
       transform: translateY(-1px);
+    }
+
+    .note-bar {
+      margin-top: 8px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(99, 44, 166, 0.12);
+      border: 1px solid rgba(167, 139, 250, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
     }
 
     .empty-state {
@@ -533,7 +693,7 @@
     }
 
     footer {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 24px;
       border-top: 1px solid var(--border);
@@ -542,13 +702,14 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--text-muted);
     }
 
     footer a {
       color: var(--dd-purple-light);
       text-decoration: none;
+      font-weight: 600;
     }
   </style>
 </head>
@@ -556,18 +717,27 @@
   <header>
     <div class="topbar">
       <a class="brand" href="#top">
-        <div class="brand-mark">DD</div>
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"/>
+            <path d="m7 14 4-4 3 3 6-7"/>
+            <circle cx="20" cy="6" r="1.5" fill="#22D3EE" stroke="none"/>
+          </svg>
+        </div>
         <div class="brand-text">
           <strong>Datadog Demos</strong>
           <span>Catálogo por Indústria · esterandradem9-stack</span>
         </div>
       </a>
       <div class="topbar-actions">
-        <a class="gh-link" href="https://github.com/esterandradem9-stack" target="_blank" rel="noopener noreferrer">
+        <a class="gh-link" href="https://github.com/esterandradem9-stack/datadog-demos" target="_blank" rel="noopener noreferrer">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
           </svg>
-          GitHub · esterandradem9-stack
+          Repo Main (datadog-demos)
+        </a>
+        <a class="gh-link primary" href="https://github.com/esterandradem9-stack?tab=repositories" target="_blank" rel="noopener noreferrer">
+          Ver todos os repos
         </a>
       </div>
     </div>
@@ -575,15 +745,76 @@
 
   <main id="top">
     <section class="hero">
-      <div class="hero-eyebrow">Datadog Observability &amp; Security Demos</div>
-      <h1>Aplicações de Demo por Indústria</h1>
-      <p>
-        Repositório central com as aplicações de demonstração da Datadog organizadas por setor.
-        Navegue por indústria, veja exatamente quais falhas e métricas cada app simula e acesse o código-fonte no GitHub.
-      </p>
+      <div>
+        <div class="hero-eyebrow">
+          <span class="pulse-dot"></span>
+          Datadog Observability &amp; Security Demos
+        </div>
+        <h1>Aplicações de Demo por Indústria</h1>
+        <p>
+          Catálogo central com aplicações prontas para demonstrações da Datadog.
+          Explore por setor, veja cada falha e métrica simulada em tempo real e acesse direto o repositório no GitHub.
+        </p>
+      </div>
 
-      <div class="stats" id="stats"></div>
+      <!-- Custom Datadog-style Observability Artwork -->
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 420 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="ddGrad" x1="0" y1="0" x2="420" y2="220" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.05"/>
+            </linearGradient>
+            <linearGradient id="lineGrad" x1="20" y1="0" x2="400" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#A78BFA"/>
+              <stop offset="55%" stop-color="#22D3EE"/>
+              <stop offset="100%" stop-color="#34D399"/>
+            </linearGradient>
+          </defs>
+          <!-- Window chrome -->
+          <circle cx="16" cy="14" r="4" fill="#FB7185"/>
+          <circle cx="30" cy="14" r="4" fill="#FBBF24"/>
+          <circle cx="44" cy="14" r="4" fill="#34D399"/>
+          <rect x="64" y="9" width="140" height="10" rx="5" fill="#2B2045"/>
+          <rect x="330" y="8" width="76" height="12" rx="6" fill="#632CA6" fill-opacity="0.45"/>
+          <text x="344" y="17" fill="#E2CEFF" font-size="8" font-family="Inter, sans-serif" font-weight="700">LIVE · RUM/APM</text>
+
+          <!-- Sparkline chart card -->
+          <rect x="10" y="32" width="248" height="102" rx="12" fill="#0E091A" stroke="#2B2045"/>
+          <text x="22" y="50" fill="#867BA3" font-size="9" font-family="Inter, sans-serif" font-weight="600">LATÊNCIA &amp; WEB VITALS (p95)</text>
+          <path d="M22 114 L52 104 L82 108 L112 86 L142 92 L172 64 L202 78 L236 56" stroke="url(#lineGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 114 L52 104 L82 108 L112 86 L142 92 L172 64 L202 78 L236 56 L236 124 L22 124 Z" fill="url(#ddGrad)"/>
+          <circle cx="172" cy="64" r="4.5" fill="#FB7185" stroke="#0E091A" stroke-width="2"/>
+          <circle cx="236" cy="56" r="4.5" fill="#34D399" stroke="#0E091A" stroke-width="2"/>
+
+          <!-- Trace waterfall mini card -->
+          <rect x="268" y="32" width="142" height="102" rx="12" fill="#0E091A" stroke="#2B2045"/>
+          <text x="280" y="50" fill="#867BA3" font-size="9" font-family="Inter, sans-serif" font-weight="600">DISTRIBUTED TRACE</text>
+          <rect x="280" y="60" width="118" height="9" rx="4.5" fill="#7C3AED"/>
+          <rect x="292" y="75" width="84" height="9" rx="4.5" fill="#22D3EE"/>
+          <rect x="308" y="90" width="68" height="9" rx="4.5" fill="#FBBF24"/>
+          <rect x="336" y="105" width="48" height="9" rx="4.5" fill="#FB7185"/>
+
+          <!-- Bottom badges -->
+          <rect x="10" y="144" width="126" height="64" rx="12" fill="#0E091A" stroke="#2B2045"/>
+          <text x="22" y="164" fill="#A78BFA" font-size="9" font-family="Inter, sans-serif" font-weight="700">SAÚDE</text>
+          <text x="22" y="182" fill="#F8F7FC" font-size="12" font-family="Inter, sans-serif" font-weight="700">Dogtor Hospital</text>
+          <text x="22" y="196" fill="#22D3EE" font-size="9" font-family="JetBrains Mono, monospace">LCP · INP · CLS · 500</text>
+
+          <rect x="146" y="144" width="128" height="64" rx="12" fill="#0E091A" stroke="#2B2045"/>
+          <text x="158" y="164" fill="#34D399" font-size="9" font-family="Inter, sans-serif" font-weight="700">FINANCEIRO</text>
+          <text x="158" y="182" fill="#F8F7FC" font-size="12" font-family="Inter, sans-serif" font-weight="700">Pedigree Bank</text>
+          <text x="158" y="196" fill="#FBBF24" font-size="9" font-family="JetBrains Mono, monospace">APM · DBM · WAF</text>
+
+          <rect x="284" y="144" width="126" height="64" rx="12" fill="#632CA6" fill-opacity="0.22" stroke="#7C3AED"/>
+          <text x="296" y="164" fill="#E2CEFF" font-size="9" font-family="Inter, sans-serif" font-weight="700">CENÁRIOS</text>
+          <text x="296" y="188" fill="#FFFFFF" font-size="22" font-family="Inter, sans-serif" font-weight="800">13+</text>
+          <text x="342" y="188" fill="#BFB6D6" font-size="9" font-family="Inter, sans-serif">falhas reais</text>
+        </svg>
+      </div>
     </section>
+
+    <div class="stats" id="stats"></div>
 
     <section class="controls" aria-label="Filtros do catálogo">
       <div class="industry-tabs" id="industryTabs" role="tablist"></div>
@@ -597,24 +828,73 @@
     </section>
 
     <div id="catalogContainer"></div>
+
+    <div class="note-bar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+      <span>
+        <strong>Dica sobre os links:</strong> os repositórios <code>dogtor-hospital</code> e <code>bank-pedigree</code> são <strong>privados</strong> na conta <code>esterandradem9-stack</code>. Se o GitHub mostrar 404 ao abrir, confirme que o navegador está logado nessa conta (e não em outra).
+      </span>
+    </div>
   </main>
 
   <footer>
-    <span>Catálogo mantido em <strong>esterandradem9-stack/datadog-demos</strong></span>
-    <span>Identidade visual inspirada na paleta Datadog (<code>#632CA6</code>)</span>
+    <span>Repositório principal: <a href="https://github.com/esterandradem9-stack/datadog-demos" target="_blank" rel="noopener noreferrer">esterandradem9-stack/datadog-demos</a></span>
+    <span>Identidade visual Datadog (<code>#632CA6</code>)</span>
   </footer>
 
   <script>
+    const ICONS = {
+      grid: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`,
+      health: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg>`,
+      finance: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 2 7h20Z"/></svg>`,
+      layers: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+      apps: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>`,
+      bolt: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+      radar: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>`,
+      perf: `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>`,
+      err: `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+      sec: `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+      spark: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>`,
+      copy: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+      check: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`
+    };
+
+    const BANNERS = {
+      "dogtor-hospital": `
+        <svg class="card-banner-art" viewBox="0 0 220 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="10" width="188" height="76" rx="10" fill="#0B0714" stroke="#3B2963"/>
+          <path d="M30 56 H64 L74 34 L86 72 L98 44 L108 56 H144" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="154" y="24" width="38" height="10" rx="5" fill="#FB7185" fill-opacity="0.35"/>
+          <rect x="154" y="42" width="38" height="10" rx="5" fill="#FBBF24" fill-opacity="0.35"/>
+          <rect x="154" y="60" width="38" height="10" rx="5" fill="#34D399" fill-opacity="0.35"/>
+          <circle cx="98" cy="44" r="3.5" fill="#A78BFA"/>
+        </svg>`,
+      "bank-pedigree": `
+        <svg class="card-banner-art" viewBox="0 0 220 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="10" width="188" height="76" rx="10" fill="#0B0714" stroke="#3B2963"/>
+          <line x1="62" y1="48" x2="110" y2="28" stroke="#7C3AED" stroke-width="1.8"/>
+          <line x1="62" y1="48" x2="110" y2="68" stroke="#22D3EE" stroke-width="1.8"/>
+          <line x1="110" y1="28" x2="168" y2="48" stroke="#FBBF24" stroke-width="1.8"/>
+          <line x1="110" y1="68" x2="168" y2="48" stroke="#34D399" stroke-width="1.8"/>
+          <circle cx="62" cy="48" r="11" fill="#632CA6" stroke="#A78BFA" stroke-width="1.6"/>
+          <circle cx="110" cy="28" r="9" fill="#171126" stroke="#22D3EE" stroke-width="1.6"/>
+          <circle cx="110" cy="68" r="9" fill="#171126" stroke="#FB7185" stroke-width="1.6"/>
+          <circle cx="168" cy="48" r="11" fill="#171126" stroke="#34D399" stroke-width="1.6"/>
+        </svg>`
+    };
+
     const DEMOS = [
       {
         id: "dogtor-hospital",
         name: "Dogtor Hospital",
         repoName: "esterandradem9-stack/dogtor-hospital",
         repoUrl: "https://github.com/esterandradem9-stack/dogtor-hospital",
-        visibility: "Privado",
         industry: "Saúde",
+        industryIcon: "health",
         industrySub: "Hospital Veterinário & Portal do Paciente",
-        emoji: "🩺",
         description:
           "Site institucional, fluxo de agendamento de consultas e portal do paciente (exames, planos e carteirinha) com suíte controlável de degradações de frontend para demonstrações de Datadog RUM.",
         products: ["RUM", "Core Web Vitals", "Error Tracking", "Session Replay"],
@@ -632,14 +912,13 @@
         name: "Pedigree Bank",
         repoName: "esterandradem9-stack/bank-pedigree",
         repoUrl: "https://github.com/esterandradem9-stack/bank-pedigree",
-        visibility: "Privado",
         industry: "Serviços Financeiros",
+        industryIcon: "finance",
         industrySub: "Banco Digital & Microsserviços (Pix, Cartão e Cashback)",
-        emoji: "🏦",
         description:
           "Banco digital fictício em arquitetura de microsserviços (Node.js, Python, Postgres e Redis) com painel do apresentador (/chaos) e 8 cenários controláveis que geram telemetria real ponta a ponta.",
-        products: ["APM", "Database Monitoring", "Logs", "Continuous Profiler", "RUM", "AppSec / In-App WAF", "Code Security"],
-        stack: ["React", "Node.js / Express", "Python / FastAPI", "PostgreSQL", "Redis", "Docker Compose"],
+        products: ["APM", "Database Monitoring", "Logs", "Continuous Profiler", "RUM", "In-App WAF", "Code Security"],
+        stack: ["React", "Node.js", "Python / FastAPI", "PostgreSQL", "Redis", "Docker"],
         simulations: [
           { tag: "Slow Query", type: "perf", text: "query_lenta_antifraude: consulta sem índice em 2M de linhas elevando o Pix de ~0,1 s para ~3,5 s." },
           { tag: "N+1 SQL", type: "perf", text: "n_mais_um_extrato: extrato executando 1 query por transação (2 → 32 consultas no Postgres)." },
@@ -655,28 +934,30 @@
 
     let activeIndustry = "Todas";
     let searchQuery = "";
-
     const industries = ["Todas", ...Array.from(new Set(DEMOS.map(d => d.industry)))];
 
+    function getIndustryIcon(ind) {
+      if (ind === "Todas") return ICONS.grid;
+      const found = DEMOS.find(d => d.industry === ind);
+      return found ? ICONS[found.industryIcon] : ICONS.grid;
+    }
+
     function renderStats() {
-      const totalDemos = DEMOS.length;
-      const totalIndustries = industries.length - 1;
-      const totalSimulations = DEMOS.reduce((acc, d) => acc + d.simulations.length, 0);
-      const totalProducts = new Set(DEMOS.flatMap(d => d.products)).size;
-
       const items = [
-        { value: totalIndustries, label: "Indústrias cobertas" },
-        { value: totalDemos, label: "Aplicações de demo" },
-        { value: totalSimulations, label: "Cenários simulados" },
-        { value: totalProducts, label: "Produtos Datadog" }
+        { icon: ICONS.layers, value: industries.length - 1, label: "Indústrias cobertas" },
+        { icon: ICONS.apps, value: DEMOS.length, label: "Aplicações de demo" },
+        { icon: ICONS.bolt, value: DEMOS.reduce((a, d) => a + d.simulations.length, 0), label: "Cenários simulados" },
+        { icon: ICONS.radar, value: new Set(DEMOS.flatMap(d => d.products)).size, label: "Produtos Datadog" }
       ];
-
       document.getElementById("stats").innerHTML = items
         .map(
-          item => `
+          i => `
           <div class="stat-card">
-            <div class="stat-value">${item.value}</div>
-            <div class="stat-label">${item.label}</div>
+            <div class="stat-icon">${i.icon}</div>
+            <div>
+              <div class="stat-value">${i.value}</div>
+              <div class="stat-label">${i.label}</div>
+            </div>
           </div>`
         )
         .join("");
@@ -690,10 +971,10 @@
           const isActive = ind === activeIndustry ? "active" : "";
           return `
             <button class="tab-btn ${isActive}" role="tab" aria-selected="${ind === activeIndustry}" data-industry="${ind}">
+              ${getIndustryIcon(ind)}
               <span>${ind}</span>
               <span class="tab-count">${count}</span>
-            </button>
-          `;
+            </button>`;
         })
         .join("");
 
@@ -709,17 +990,9 @@
     function matchesSearch(demo, q) {
       if (!q) return true;
       const haystack = [
-        demo.name,
-        demo.repoName,
-        demo.industry,
-        demo.industrySub,
-        demo.description,
-        ...demo.products,
-        ...demo.stack,
-        ...demo.simulations.map(s => `${s.tag} ${s.text}`)
-      ]
-        .join(" ")
-        .toLowerCase();
+        demo.name, demo.repoName, demo.industry, demo.industrySub, demo.description,
+        ...demo.products, ...demo.stack, ...demo.simulations.map(s => `${s.tag} ${s.text}`)
+      ].join(" ").toLowerCase();
       return haystack.includes(q.toLowerCase());
     }
 
@@ -730,11 +1003,7 @@
       );
 
       if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <p>Nenhuma demo encontrada para "<strong>${searchQuery}</strong>".</p>
-          </div>
-        `;
+        container.innerHTML = `<div class="empty-state"><p>Nenhuma demo encontrada para "<strong>${searchQuery}</strong>".</p></div>`;
         return;
       }
 
@@ -749,56 +1018,64 @@
           ([industry, demos]) => `
           <section class="industry-section">
             <div class="industry-header">
-              <span class="industry-badge">Indústria</span>
+              <div class="industry-icon-box">${getIndustryIcon(industry)}</div>
               <h2>${industry}</h2>
+              <span class="industry-tag">${demos.length} ${demos.length === 1 ? "demo" : "demos"}</span>
             </div>
             <div class="cards-grid">
               ${demos
                 .map(
                   demo => `
                 <article class="demo-card">
-                  <div class="card-top">
-                    <div class="card-title-group">
-                      <div class="card-emoji" aria-hidden="true">${demo.emoji}</div>
+                  <div class="card-banner">
+                    <div class="card-banner-content">
+                      <div class="card-logo-badge">${ICONS[demo.industryIcon]}</div>
                       <div>
                         <h3 class="card-title">${demo.name}</h3>
-                        <div class="card-repo-name">${demo.industrySub}</div>
+                        <div class="card-sub">${demo.industrySub}</div>
                       </div>
                     </div>
-                    <span class="visibility-pill">${demo.visibility}</span>
+                    ${BANNERS[demo.id] || ""}
                   </div>
 
-                  <p class="card-desc">${demo.description}</p>
+                  <div class="card-body">
+                    <p class="card-desc">${demo.description}</p>
 
-                  <div class="dd-products">
-                    ${demo.products.map(p => `<span class="dd-pill">${p}</span>`).join("")}
-                  </div>
-
-                  <div class="sim-box">
-                    <div class="sim-box-title">O que é simulado na aplicação</div>
-                    <ul class="sim-list">
-                      ${demo.simulations
-                        .map(
-                          s => `
-                        <li class="sim-item">
-                          <span class="sim-tag ${s.type}">${s.tag}</span>
-                          <span>${s.text}</span>
-                        </li>`
-                        )
-                        .join("")}
-                    </ul>
-                  </div>
-
-                  <div class="card-footer">
-                    <div class="stack-list">
-                      ${demo.stack.map(st => `<span class="stack-chip">${st}</span>`).join("")}
+                    <div class="dd-products">
+                      ${demo.products.map(p => `<span class="dd-pill">${ICONS.spark} ${p}</span>`).join("")}
                     </div>
-                    <a class="repo-btn" href="${demo.repoUrl}" target="_blank" rel="noopener noreferrer">
-                      Abrir repositório
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                        <path d="M7 17 17 7M7 7h10v10"/>
-                      </svg>
-                    </a>
+
+                    <div class="sim-box">
+                      <div class="sim-box-title">${ICONS.bolt} O que é simulado na aplicação</div>
+                      <ul class="sim-list">
+                        ${demo.simulations
+                          .map(
+                            s => `
+                          <li class="sim-item">
+                            <span class="sim-tag ${s.type}">${ICONS[s.type]} ${s.tag}</span>
+                            <span>${s.text}</span>
+                          </li>`
+                          )
+                          .join("")}
+                      </ul>
+                    </div>
+
+                    <div class="card-footer">
+                      <div class="stack-list">
+                        ${demo.stack.map(st => `<span class="stack-chip">${st}</span>`).join("")}
+                      </div>
+                      <div class="card-actions">
+                        <button type="button" class="copy-btn" data-url="${demo.repoUrl}">
+                          ${ICONS.copy} <span>Copiar URL</span>
+                        </button>
+                        <a class="repo-btn" href="${demo.repoUrl}" target="_blank" rel="noopener noreferrer">
+                          Abrir no GitHub
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                            <path d="M7 17 17 7M7 7h10v10"/>
+                          </svg>
+                        </a>
+                      </div>
+                    </div>
                   </div>
                 </article>`
                 )
@@ -807,6 +1084,18 @@
           </section>`
         )
         .join("");
+
+      container.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(btn.dataset.url);
+            btn.innerHTML = `${ICONS.check} <span>Copiado!</span>`;
+            setTimeout(() => { btn.innerHTML = `${ICONS.copy} <span>Copiar URL</span>`; }, 1800);
+          } catch {
+            window.prompt("Copie o link do repositório:", btn.dataset.url);
+          }
+        });
+      });
     }
 
     document.getElementById("searchInput").addEventListener("input", e => {
